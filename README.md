@@ -104,47 +104,6 @@ Open: **http://localhost:5173**
 
 ---
 
-## LangGraph Tools
-
-The PharmAI agent implements a LangGraph `StateGraph` with 5 pharmaceutical sales tools:
-
-### 1. `log_interaction` 📋
-Captures interaction data and saves it to the CRM database. The LLM automatically extracts structured fields (HCP name, topic, sentiment, outcomes, follow-up actions) from the rep's natural language description.
-
-### 2. `edit_interaction` ✏️
-Modifies an existing logged interaction. Only fields explicitly provided are updated, preserving all other data. Triggered when the user says "edit interaction X" or "update the notes for…".
-
-### 3. `get_hcp_history` 🔍
-Retrieves the 5 most recent interactions for a named HCP. Provides the agent (and rep) with relationship context before a new meeting or to answer historical questions.
-
-### 4. `schedule_follow_up` 📅
-Creates a follow-up task linked to a specific interaction ID. Used when the rep mentions next steps like "send the Phase III PDF" or "schedule next visit in 2 weeks."
-
-### 5. `search_product_info` 💊
-Queries the internal pharmaceutical product knowledge base (OncoBoost, CardioMax, NeuraCalm, Drug X, Drug Y) for clinical trial results, dosing, side effects, and contraindications.
-
----
-
-## Demo Prompts (for Video Recording)
-
-```
-# Tool 1 — log_interaction
-I just met Dr. Sara Mitchell at the AAN conference. She was very enthusiastic about NeuraCalm for fibromyalgia patients and wants the full prescribing information. Please follow up to add her to the advisory board invite list.
-
-# Tool 2 — edit_interaction
-Edit interaction 1 — update the notes to mention that Dr. Patel is also interested in combination therapy and wants real-world evidence data.
-
-# Tool 3 — get_hcp_history
-What is the interaction history for Dr. Aisha Patel?
-
-# Tool 4 — schedule_follow_up
-For interaction 1, schedule a follow-up to send Dr. Patel the KEYNOTE-X Phase III publication PDF this week.
-
-# Tool 5 — search_product_info
-Tell me about the efficacy and dosing for OncoBoost — the HCP asked about the ORR from the Phase III trial.
-```
-
----
 
 ## Project Structure
 
@@ -175,10 +134,6 @@ crm-hcp-module/
     └── package.json
 ```
 
----
 
-## Submission
 
-GitHub: _[your-repo-url]_
 
-Submission Form: https://forms.gle/XdvLNBJkbdVDGADM8
